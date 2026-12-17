@@ -278,7 +278,7 @@
     });
     r.baselineEffect = baseline;
     if (!r.errors.length && r.deltaEffect <= 0) {
-      r.errors.push('事業によって効果が増えていません（実施後の値がベースライン以下です）。効果が増えない事業は費用対効果を計算できません。');
+      r.errors.push('改善後の値が現状の値以下のため、効果1あたりの費用は計算できません。');
     }
     if (!r.errors.length && r.deltaCost <= 0) {
       r.errors.push('費用が0以下のため、効果1あたりの費用は計算できません。');

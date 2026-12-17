@@ -3,318 +3,394 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>かんたん 費用便益・費用対効果 分析ツール</title>
+  <title>保健事業の費用便益・費用対効果 分析ツール</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="app-header">
+  <header class="site-header">
     <div class="container">
-      <h1>かんたん 費用便益・費用対効果 分析ツール</h1>
-      <p class="mb-0">数字を入れるだけで、結果と「どう読めばいいか」がすぐ分かります。初めての方は、各画面の「例を入れてみる」から試してください。</p>
+      <p class="overline">GCHAM 教育用ツール</p>
+      <h1>保健事業の費用便益・費用対効果 分析ツール</h1>
+      <p class="intro">担当業務を少し改善したとき、その効果がかかる費用に見合うかを試算します。</p>
     </div>
   </header>
 
-  <main class="container my-4">
+  <main class="container">
 
-    <!-- どの分析を使う？ -->
-    <section class="guide mb-4" aria-labelledby="guideTitle">
-      <h2 id="guideTitle" class="h5 mb-3">どの分析を使えばいい？</h2>
-      <div class="row g-3">
-        <div class="col-md-4">
-          <button type="button" class="guide-card" data-go="tab-cba">
-            <span class="guide-q">事業の効果を<strong>すべて「円」に換算</strong>できる</span>
-            <span class="guide-eg">例: 医療費の削減額、労働損失の回避額</span>
-            <span class="guide-a">→ 費用便益分析</span>
-          </button>
-        </div>
-        <div class="col-md-4">
-          <button type="button" class="guide-card" data-go="tab-cea">
-            <span class="guide-q">効果が<strong>人数・割合・QALY など</strong>で、<strong>1つの事業</strong>を評価したい</span>
-            <span class="guide-eg">例: 受診者が何人増えたか、受診率が何%上がったか</span>
-            <span class="guide-a">→ 費用対効果分析</span>
-          </button>
-        </div>
-        <div class="col-md-4">
-          <button type="button" class="guide-card" data-go="tab-icer">
-            <span class="guide-q"><strong>2つの方法</strong>（新しい方法と今の方法）を比べたい</span>
-            <span class="guide-eg">例: 対面指導 と オンライン指導 のどちらがよいか</span>
-            <span class="guide-a">→ 増分費用効果比（ICER）</span>
-          </button>
-        </div>
+    <!-- 業務の例から始める -->
+    <section class="section" aria-labelledby="casesTitle">
+      <h2 id="casesTitle" class="section-title">業務の例から始める</h2>
+      <div class="cases">
+        <button type="button" class="case" data-template="cancer">
+          <span class="case-area">がん検診</span>
+          <span class="case-title">受診勧奨はがきを見直し、受診率を上げる</span>
+          <span class="case-method">費用対効果分析</span>
+        </button>
+        <button type="button" class="case" data-template="maternal">
+          <span class="case-area">母子保健</span>
+          <span class="case-title">乳幼児健診の未受診者フォローを強化する</span>
+          <span class="case-method">費用対効果分析</span>
+        </button>
+        <button type="button" class="case" data-template="education">
+          <span class="case-area">健康教育</span>
+          <span class="case-title">糖尿病予防教室を開催する</span>
+          <span class="case-method">費用便益分析</span>
+        </button>
+        <button type="button" class="case" data-template="adult">
+          <span class="case-area">成人保健</span>
+          <span class="case-title">特定保健指導をオンライン併用にする</span>
+          <span class="case-method">2つのやり方の比較（ICER）</span>
+        </button>
+      </div>
+      <p class="note">数値はすべて架空です。入れたあと、自分の地域の数値に書き換えて使ってください。</p>
+    </section>
+
+    <!-- 分析の選び方 -->
+    <section class="section" aria-labelledby="chooseTitle">
+      <h2 id="chooseTitle" class="section-title">分析の選び方</h2>
+      <div class="choose">
+        <button type="button" class="choose-row" data-go="tab-cea">
+          <span class="choose-q">効果を受診者数・受診率など<strong>人数や割合</strong>で測る。多くの保健活動はこちら</span>
+          <span class="choose-a">1 費用対効果分析</span>
+        </button>
+        <button type="button" class="choose-row" data-go="tab-cba">
+          <span class="choose-q">効果を医療費の削減額など<strong>金額に換算できる</strong></span>
+          <span class="choose-a">2 費用便益分析</span>
+        </button>
+        <button type="button" class="choose-row" data-go="tab-icer">
+          <span class="choose-q"><strong>今のやり方と改善案</strong>の、それぞれの費用と効果が分かる</span>
+          <span class="choose-a">3 2つのやり方の比較（ICER）</span>
+        </button>
       </div>
     </section>
 
     <!-- タブ -->
-    <ul class="nav nav-tabs" id="analysisTab" role="tablist">
-      <li class="nav-item" role="presentation">
-        <button class="nav-link active" id="tab-cba" data-bs-toggle="tab" data-bs-target="#pane-cba" type="button" role="tab" aria-controls="pane-cba" aria-selected="true">① 費用便益分析</button>
-      </li>
-      <li class="nav-item" role="presentation">
-        <button class="nav-link" id="tab-cea" data-bs-toggle="tab" data-bs-target="#pane-cea" type="button" role="tab" aria-controls="pane-cea" aria-selected="false">② 費用対効果分析</button>
-      </li>
-      <li class="nav-item" role="presentation">
-        <button class="nav-link" id="tab-icer" data-bs-toggle="tab" data-bs-target="#pane-icer" type="button" role="tab" aria-controls="pane-icer" aria-selected="false">③ 2つの方法を比べる（ICER）</button>
-      </li>
+    <ul class="nav tabs" id="analysisTab" role="tablist">
+      <li role="presentation"><button class="nav-link active" id="tab-cea" data-bs-toggle="tab" data-bs-target="#pane-cea" type="button" role="tab" aria-controls="pane-cea" aria-selected="true"><span class="tab-no">1</span>費用対効果分析</button></li>
+      <li role="presentation"><button class="nav-link" id="tab-cba" data-bs-toggle="tab" data-bs-target="#pane-cba" type="button" role="tab" aria-controls="pane-cba" aria-selected="false"><span class="tab-no">2</span>費用便益分析</button></li>
+      <li role="presentation"><button class="nav-link" id="tab-icer" data-bs-toggle="tab" data-bs-target="#pane-icer" type="button" role="tab" aria-controls="pane-icer" aria-selected="false"><span class="tab-no">3</span>2つのやり方の比較（ICER）</button></li>
     </ul>
 
-    <div class="tab-content pt-4" id="analysisTabContent">
+    <div class="tab-content" id="analysisTabContent">
 
-      <!-- ============================ 費用便益分析 ============================ -->
-      <div class="tab-pane fade show active" id="pane-cba" role="tabpanel" aria-labelledby="tab-cba" tabindex="0">
-        <div class="row g-4">
+      <!-- ============================ 費用対効果分析 ============================ -->
+      <div class="tab-pane fade show active" id="pane-cea" role="tabpanel" aria-labelledby="tab-cea" tabindex="0">
+        <div class="row g-4 g-lg-5">
           <div class="col-lg-6">
-            <p class="lead-sm">かかったお金（費用）と、事業で得られた効果を<strong>お金に換算したもの（便益）</strong>を比べます。</p>
-            <div class="d-flex gap-2 mb-3">
-              <button type="button" class="btn btn-outline-primary btn-sm" data-example="cba">例を入れてみる</button>
-              <button type="button" class="btn btn-outline-secondary btn-sm" data-clear="cba">すべて消す</button>
+            <div class="pane-head">
+              <p class="pane-desc">改善案によって効果が1人（1%ポイント）増えるごとに、いくらかかるかを計算します。</p>
+              <button type="button" class="btn btn-quiet" data-clear="cea">入力を消す</button>
+            </div>
+            <p class="loaded-note" data-loaded-note hidden></p>
+
+            <div class="field">
+              <label for="ceaName" class="form-label">事業・改善案の名前<span class="opt">任意</span></label>
+              <input type="text" class="form-control" id="ceaName" placeholder="例: 受診勧奨はがきの見直し">
             </div>
 
-            <div class="step">
-              <h3 class="step-title"><span class="step-no">1</span>費用（かかったお金）</h3>
-              <p class="hint">人件費・郵送費・委託費など。「単価 × 数量」で入力できます（数量を空けると 1）。</p>
-              <div class="table-responsive">
-                <table class="table table-sm items" id="cbaCosts">
-                  <thead><tr><th>項目</th><th>単価（円）</th><th>数量</th><th class="year-col">何年後</th><th class="text-end">小計</th><th></th></tr></thead>
-                  <tbody></tbody>
-                </table>
+            <div class="block">
+              <h3 class="block-title"><span class="num">1</span>効果の測り方</h3>
+              <div class="seg" role="radiogroup" aria-label="効果の単位">
+                <input type="radio" class="btn-check" name="ceaUnit" id="ceaUnitPerson" value="person" checked>
+                <label for="ceaUnitPerson">人数</label>
+                <input type="radio" class="btn-check" name="ceaUnit" id="ceaUnitPercent" value="percent">
+                <label for="ceaUnitPercent">割合（%）</label>
+                <input type="radio" class="btn-check" name="ceaUnit" id="ceaUnitCustom" value="custom">
+                <label for="ceaUnitCustom">その他</label>
               </div>
-              <button type="button" class="btn btn-link btn-sm p-0" data-add-row="cbaCosts">＋ 項目を追加</button>
+              <div class="mt-3" data-show-unit="custom" hidden>
+                <label for="ceaUnitLabel" class="form-label">単位</label>
+                <input type="text" class="form-control form-control-sm w-auto" id="ceaUnitLabel" placeholder="例: 件、QALY">
+              </div>
+              <div class="mt-3" data-show-pop hidden>
+                <label for="ceaPop" class="form-label">対象者数（人）</label>
+                <input type="text" inputmode="decimal" class="form-control" id="ceaPop" placeholder="例: 8000">
+                <p class="help mt-1">割合の差を人数に直すために使います。</p>
+              </div>
             </div>
 
-            <div class="step">
-              <h3 class="step-title"><span class="step-no">2</span>便益（効果をお金に換算したもの）</h3>
-              <p class="hint">効果が「人数」の場合は、<strong>1人あたりの金額 × 人数</strong>で円に換算します。<br>例: 重症化を防げた人 3人 × 1人あたり年間医療費 120万円。</p>
-              <div class="table-responsive">
-                <table class="table table-sm items" id="cbaBenefits">
-                  <thead><tr><th>項目</th><th>単価（円）</th><th>数量</th><th class="year-col">何年後</th><th class="text-end">小計</th><th></th></tr></thead>
-                  <tbody></tbody>
-                </table>
+            <div class="block">
+              <h3 class="block-title"><span class="num">2</span>改善案にかかる費用</h3>
+              <p class="help">今のやり方に比べて追加でかかる費用を入力します。</p>
+              <div class="seg seg-sm mb-2" role="radiogroup" aria-label="費用の入力方法">
+                <input type="radio" class="btn-check" name="ceaCostMode" id="ceaCostModeTotal" value="total" checked>
+                <label for="ceaCostModeTotal">総額を入力</label>
+                <input type="radio" class="btn-check" name="ceaCostMode" id="ceaCostModeItems" value="items">
+                <label for="ceaCostModeItems">内訳を積み上げる</label>
               </div>
-              <button type="button" class="btn btn-link btn-sm p-0" data-add-row="cbaBenefits">＋ 項目を追加</button>
+              <div data-cost-mode="cea:total">
+                <div class="input-group">
+                  <input type="text" inputmode="decimal" class="form-control" id="ceaCost" placeholder="例: 90万">
+                  <span class="input-group-text">円</span>
+                </div>
+                <div class="parsed" data-parsed-for="ceaCost" data-unit="円"></div>
+              </div>
+              <div data-cost-mode="cea:items" hidden>
+                <div class="table-responsive">
+                  <table class="items" id="ceaCostItems">
+                    <thead><tr><th>項目</th><th>単価（円）</th><th>数量</th><th class="year-col"></th><th class="text-end">小計</th><th></th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="items-foot">
+                  <button type="button" class="btn btn-link-quiet" data-add-row="ceaCostItems">＋ 項目を追加</button>
+                  <span class="items-total" data-total-for="ceaCostItems"></span>
+                </div>
+              </div>
             </div>
 
-            <div class="step">
-              <h3 class="step-title"><span class="step-no">3</span>（必要なら）複数年にわたる場合</h3>
-              <div class="form-check">
-                <input class="form-check-input" type="checkbox" id="cbaMultiYear">
-                <label class="form-check-label" for="cbaMultiYear">費用や便益が発生するのが今年だけではない</label>
+            <div class="block">
+              <h3 class="block-title"><span class="num">3</span>効果</h3>
+              <div class="seg seg-sm mb-3" role="radiogroup" aria-label="効果の入力方法">
+                <input type="radio" class="btn-check" name="ceaEffMode" id="ceaEffModeLevels" value="levels" checked>
+                <label for="ceaEffModeLevels">現状と改善後の値を入れる</label>
+                <input type="radio" class="btn-check" name="ceaEffMode" id="ceaEffModeDelta" value="delta">
+                <label for="ceaEffModeDelta">増える分を入れる</label>
               </div>
-              <div id="cbaDiscountBox" class="mt-2" hidden>
-                <label for="cbaRate" class="form-label">割引率（年あたり %）</label>
-                <input type="text" inputmode="decimal" class="form-control form-control-sm w-auto" id="cbaRate" value="2">
-                <p class="hint mt-1">将来のお金は今のお金より価値が低いとみなして、現在の価値に直します（割引）。表の「何年後」に 0（今年）、1、2…を入れてください。日本の医療技術の費用対効果評価のガイドラインでは年 2% が標準です。</p>
+              <div class="row g-3" data-eff-mode="levels">
+                <div class="col-sm-6">
+                  <label for="ceaBaseline" class="form-label" data-eff-label="baseline">現状の値</label>
+                  <input type="text" inputmode="decimal" class="form-control" id="ceaBaseline" placeholder="例: 22">
+                </div>
+                <div class="col-sm-6">
+                  <label for="ceaEffect" class="form-label" data-eff-label="after">改善後に見込まれる値</label>
+                  <input type="text" inputmode="decimal" class="form-control" id="ceaEffect" placeholder="例: 25">
+                </div>
               </div>
+              <div data-eff-mode="delta" hidden>
+                <label for="ceaDelta" class="form-label" data-eff-label="delta">改善によって増える分</label>
+                <input type="text" inputmode="decimal" class="form-control" id="ceaDelta" placeholder="例: 3">
+              </div>
+            </div>
+
+            <div class="block">
+              <h3 class="block-title"><span class="num">4</span>判断の基準<span class="opt">任意</span></h3>
+              <label for="ceaWtp" class="form-label"><span data-wtp-label="cea">効果1人分</span>に払ってよい上限額（支払意思額）</label>
+              <div class="input-group">
+                <input type="text" inputmode="decimal" class="form-control" id="ceaWtp" placeholder="例: 5000">
+                <span class="input-group-text">円</span>
+              </div>
+              <div class="parsed" data-parsed-for="ceaWtp" data-unit="円"></div>
+              <div class="wtp-presets" data-wtp-presets="cea" hidden></div>
             </div>
           </div>
 
           <div class="col-lg-6">
-            <div class="result-panel" id="cbaResult" aria-live="polite"></div>
+            <div class="result" id="ceaResult" aria-live="polite"></div>
           </div>
         </div>
       </div>
 
-      <!-- ============================ 費用対効果分析（1事業） ============================ -->
-      <div class="tab-pane fade" id="pane-cea" role="tabpanel" aria-labelledby="tab-cea" tabindex="0">
-        <div class="row g-4">
+      <!-- ============================ 費用便益分析 ============================ -->
+      <div class="tab-pane fade" id="pane-cba" role="tabpanel" aria-labelledby="tab-cba" tabindex="0">
+        <div class="row g-4 g-lg-5">
           <div class="col-lg-6">
-            <p class="lead-sm">効果をお金に換算しにくいときに、<strong>「効果を1増やすのにいくらかかったか」</strong>を計算します。</p>
-            <div class="d-flex gap-2 mb-3">
-              <button type="button" class="btn btn-outline-primary btn-sm" data-example="cea">例を入れてみる</button>
-              <button type="button" class="btn btn-outline-secondary btn-sm" data-clear="cea">すべて消す</button>
+            <div class="pane-head">
+              <p class="pane-desc">事業にかかる費用と、事業によって生まれる便益（金額に換算した効果）を比べます。</p>
+              <button type="button" class="btn btn-quiet" data-clear="cba">入力を消す</button>
+            </div>
+            <p class="loaded-note" data-loaded-note hidden></p>
+
+            <div class="field">
+              <label for="cbaName" class="form-label">事業・改善案の名前<span class="opt">任意</span></label>
+              <input type="text" class="form-control" id="cbaName" placeholder="例: 糖尿病予防教室">
             </div>
 
-            <div class="step" data-unit-block="cea">
-              <h3 class="step-title"><span class="step-no">1</span>効果を何で測りますか？</h3>
-              <div class="unit-choices" role="radiogroup" aria-label="効果の単位">
-                <input type="radio" class="btn-check" name="ceaUnit" id="ceaUnitPerson" value="person" checked>
-                <label class="btn btn-outline-primary" for="ceaUnitPerson">人数（人）<small>受診者数など</small></label>
-                <input type="radio" class="btn-check" name="ceaUnit" id="ceaUnitPercent" value="percent">
-                <label class="btn btn-outline-primary" for="ceaUnitPercent">割合（%）<small>受診率など</small></label>
-                <input type="radio" class="btn-check" name="ceaUnit" id="ceaUnitCustom" value="custom">
-                <label class="btn btn-outline-primary" for="ceaUnitCustom">その他<small>QALY・件など</small></label>
+            <div class="block">
+              <h3 class="block-title"><span class="num">1</span>費用</h3>
+              <p class="help">人件費・会場費・郵送費・委託費などを積み上げます。数量を空けると 1 として計算します。</p>
+              <div class="table-responsive">
+                <table class="items" id="cbaCosts">
+                  <thead><tr><th>項目</th><th>単価（円）</th><th>数量</th><th class="year-col">何年後</th><th class="text-end">小計</th><th></th></tr></thead>
+                  <tbody></tbody>
+                </table>
               </div>
-              <div class="mt-2" data-show-unit="custom" hidden>
-                <label for="ceaUnitLabel" class="form-label">単位の名前</label>
-                <input type="text" class="form-control form-control-sm w-auto" id="ceaUnitLabel" placeholder="例: QALY、件、生存年">
-              </div>
-              <div class="mt-2" data-show-pop hidden>
-                <label for="ceaPop" class="form-label">対象者数（人）<span class="badge text-bg-warning ms-1">必須</span></label>
-                <input type="text" inputmode="decimal" class="form-control" id="ceaPop" placeholder="例: 5000">
-                <div class="parsed" data-parsed-for="ceaPop" data-unit="人"></div>
-                <p class="hint" data-show-unit="percent" hidden>割合は<strong>対象者数を掛けて「人数」に直してから</strong>計算します。受診率が 10%ポイント上がっても、対象者が 100人なら 10人、1万人なら 1,000人で、意味がまったく違うためです。</p>
+              <div class="items-foot">
+                <button type="button" class="btn btn-link-quiet" data-add-row="cbaCosts">＋ 項目を追加</button>
+                <span class="items-total" data-total-for="cbaCosts"></span>
               </div>
             </div>
 
-            <div class="step">
-              <h3 class="step-title"><span class="step-no">2</span>事業にかかった費用</h3>
-              <div class="input-group">
-                <input type="text" inputmode="decimal" class="form-control" id="ceaCost" placeholder="例: 75万 または 750000">
-                <select class="form-select flex-grow-0 w-auto" id="ceaCostMode" aria-label="費用の入力方法">
-                  <option value="total">円（総額）</option>
-                  <option value="perPerson">円（対象者1人あたり）</option>
-                </select>
+            <div class="block">
+              <h3 class="block-title"><span class="num">2</span>便益</h3>
+              <p class="help">効果を金額に換算して入力します。例: 発症を防げる人数 × 1人あたり年間医療費。</p>
+              <div class="table-responsive">
+                <table class="items" id="cbaBenefits">
+                  <thead><tr><th>項目</th><th>単価（円）</th><th>数量</th><th class="year-col">何年後</th><th class="text-end">小計</th><th></th></tr></thead>
+                  <tbody></tbody>
+                </table>
               </div>
-              <div class="parsed" data-parsed-for="ceaCost" data-unit="円"></div>
+              <div class="items-foot">
+                <button type="button" class="btn btn-link-quiet" data-add-row="cbaBenefits">＋ 項目を追加</button>
+                <span class="items-total" data-total-for="cbaBenefits"></span>
+              </div>
             </div>
 
-            <div class="step">
-              <h3 class="step-title"><span class="step-no">3</span>効果</h3>
-              <div class="row g-2">
-                <div class="col-sm-6">
-                  <label for="ceaEffect" class="form-label">事業を<strong>実施した</strong>結果 <span class="unit-label" data-unit-of="cea"></span></label>
-                  <input type="text" inputmode="decimal" class="form-control" id="ceaEffect" placeholder="例: 26">
-                </div>
-                <div class="col-sm-6">
-                  <label for="ceaBaseline" class="form-label">事業を<strong>しなかった</strong>場合 <span class="unit-label" data-unit-of="cea"></span></label>
-                  <input type="text" inputmode="decimal" class="form-control" id="ceaBaseline" placeholder="例: 20（不明なら 0）">
-                </div>
+            <div class="block">
+              <h3 class="block-title"><span class="num">3</span>期間<span class="opt">任意</span></h3>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="cbaMultiYear">
+                <label class="form-check-label" for="cbaMultiYear">費用や便益が複数年にわたって発生する</label>
               </div>
-              <p class="hint mt-1">費用対効果は<strong>事業によって増えた分</strong>で割るのが正しい計算です。例えば受診率が事業なしでも 20% ある場合、実施後の 26% で割ると、事業の成果を大きく見せすぎてしまいます（正しくは増えた 6%ポイント分で割ります）。</p>
-            </div>
-
-            <div class="step">
-              <h3 class="step-title"><span class="step-no">4</span>（任意）いくらまでなら払う価値があるか</h3>
-              <label for="ceaWtp" class="form-label"><span data-wtp-label="cea">効果1人分</span>に払ってよい上限額（支払意思額）</label>
-              <input type="text" inputmode="decimal" class="form-control" id="ceaWtp" placeholder="例: 5000（空欄でもOK）">
-              <div class="parsed" data-parsed-for="ceaWtp" data-unit="円"></div>
-              <div class="wtp-presets" data-wtp-presets="cea" hidden></div>
-              <p class="hint">入力すると「費用対効果が良いかどうか」を判定します。</p>
+              <div id="cbaDiscountBox" class="mt-2" hidden>
+                <label for="cbaRate" class="form-label">割引率（年 %）</label>
+                <input type="text" inputmode="decimal" class="form-control form-control-sm w-auto" id="cbaRate" value="2">
+                <p class="help mt-1">表の「何年後」に 0（今年）、1、2… を入れてください。</p>
+              </div>
             </div>
           </div>
 
           <div class="col-lg-6">
-            <div class="result-panel" id="ceaResult" aria-live="polite"></div>
+            <div class="result" id="cbaResult" aria-live="polite"></div>
           </div>
         </div>
       </div>
 
       <!-- ============================ ICER ============================ -->
       <div class="tab-pane fade" id="pane-icer" role="tabpanel" aria-labelledby="tab-icer" tabindex="0">
-        <div class="row g-4">
+        <div class="row g-4 g-lg-5">
           <div class="col-lg-6">
-            <p class="lead-sm">新しい方法（A）が今の方法（B）と比べて<strong>「効果が1増えるごとに、費用がいくら増えるか」</strong>を計算します。</p>
-            <div class="d-flex gap-2 mb-3">
-              <button type="button" class="btn btn-outline-primary btn-sm" data-example="icer">例を入れてみる</button>
-              <button type="button" class="btn btn-outline-secondary btn-sm" data-clear="icer">すべて消す</button>
+            <div class="pane-head">
+              <p class="pane-desc">今のやり方から改善案に切り替えたとき、効果が1増えるごとに費用がいくら増えるか（ICER）を計算します。</p>
+              <button type="button" class="btn btn-quiet" data-clear="icer">入力を消す</button>
             </div>
+            <p class="loaded-note" data-loaded-note hidden></p>
 
-            <div class="step" data-unit-block="icer">
-              <h3 class="step-title"><span class="step-no">1</span>効果を何で測りますか？</h3>
-              <div class="unit-choices" role="radiogroup" aria-label="効果の単位">
+            <div class="block">
+              <h3 class="block-title"><span class="num">1</span>効果の測り方</h3>
+              <div class="seg" role="radiogroup" aria-label="効果の単位">
                 <input type="radio" class="btn-check" name="icerUnit" id="icerUnitPerson" value="person" checked>
-                <label class="btn btn-outline-primary" for="icerUnitPerson">人数（人）<small>改善者数など</small></label>
+                <label for="icerUnitPerson">人数</label>
                 <input type="radio" class="btn-check" name="icerUnit" id="icerUnitPercent" value="percent">
-                <label class="btn btn-outline-primary" for="icerUnitPercent">割合（%）<small>改善率など</small></label>
+                <label for="icerUnitPercent">割合（%）</label>
                 <input type="radio" class="btn-check" name="icerUnit" id="icerUnitCustom" value="custom">
-                <label class="btn btn-outline-primary" for="icerUnitCustom">その他<small>QALY・件など</small></label>
+                <label for="icerUnitCustom">その他</label>
               </div>
-              <div class="mt-2" data-show-unit="custom" hidden>
-                <label for="icerUnitLabel" class="form-label">単位の名前</label>
-                <input type="text" class="form-control form-control-sm w-auto" id="icerUnitLabel" placeholder="例: QALY、件、生存年">
+              <div class="mt-3" data-show-unit="custom" hidden>
+                <label for="icerUnitLabel" class="form-label">単位</label>
+                <input type="text" class="form-control form-control-sm w-auto" id="icerUnitLabel" placeholder="例: 件、QALY">
               </div>
-              <div class="mt-2" data-show-pop hidden>
-                <label for="icerPop" class="form-label">対象者数（人）<span class="badge text-bg-warning ms-1">必須</span></label>
-                <input type="text" inputmode="decimal" class="form-control" id="icerPop" placeholder="例: 1000">
-                <div class="parsed" data-parsed-for="icerPop" data-unit="人"></div>
-                <p class="hint" data-show-unit="percent" hidden>A と B は<strong>同じ人数の集団</strong>に実施したと考えて比べます。割合の差に対象者数を掛けて「人数」に直してから計算します。</p>
-              </div>
-              <div class="mt-3">
-                <label for="icerCostMode" class="form-label">費用の入力方法</label>
-                <select class="form-select form-select-sm w-auto" id="icerCostMode">
-                  <option value="total">総額（円）</option>
-                  <option value="perPerson">対象者1人あたり（円）</option>
-                </select>
+              <div class="mt-3" data-show-pop hidden>
+                <label for="icerPop" class="form-label">対象者数（人）</label>
+                <input type="text" inputmode="decimal" class="form-control" id="icerPop" placeholder="例: 200">
+                <p class="help mt-1">両方のやり方を同じ対象者に行うものとして比べます。</p>
               </div>
             </div>
 
-            <div class="step">
-              <h3 class="step-title"><span class="step-no">2</span>2つの方法の費用と効果</h3>
-              <div class="row g-3">
-                <div class="col-sm-6">
-                  <div class="option-box option-a">
-                    <div class="option-title">A：新しい方法</div>
-                    <input type="text" class="form-control form-control-sm mb-2" id="icerNameA" placeholder="名前（任意）例: オンライン指導">
-                    <label for="icerCostA" class="form-label" data-cost-label>費用（円）</label>
-                    <input type="text" inputmode="decimal" class="form-control" id="icerCostA" placeholder="例: 18000">
-                    <div class="parsed" data-parsed-for="icerCostA" data-unit="円"></div>
-                    <label for="icerEffectA" class="form-label mt-2">効果 <span class="unit-label" data-unit-of="icer"></span></label>
-                    <input type="text" inputmode="decimal" class="form-control" id="icerEffectA" placeholder="例: 35">
+            <div class="block">
+              <h3 class="block-title"><span class="num">2</span>2つのやり方の費用と効果</h3>
+              <div class="compare">
+                <div class="option">
+                  <div class="option-head"><span class="tag tag-a">A</span>
+                    <input type="text" class="form-control form-control-sm" id="icerNameA" placeholder="改善案の名前" aria-label="Aの名前">
                   </div>
+                  <span class="form-label d-block">費用</span>
+                  <div class="seg seg-xs mb-2" role="radiogroup" aria-label="Aの費用の入力方法">
+                    <input type="radio" class="btn-check" name="icerACostMode" id="icerACostModeTotal" value="total" checked>
+                    <label for="icerACostModeTotal">総額</label>
+                    <input type="radio" class="btn-check" name="icerACostMode" id="icerACostModeItems" value="items">
+                    <label for="icerACostModeItems">内訳を積み上げる</label>
+                  </div>
+                  <div data-cost-mode="icerA:total">
+                    <div class="input-group input-group-sm">
+                      <input type="text" inputmode="decimal" class="form-control" id="icerACost" placeholder="例: 162万" aria-label="Aの費用">
+                      <span class="input-group-text">円</span>
+                    </div>
+                    <div class="parsed" data-parsed-for="icerACost" data-unit="円"></div>
+                  </div>
+                  <div data-cost-mode="icerA:items" hidden>
+                    <div class="table-responsive">
+                      <table class="items items-compact" id="icerACostItems">
+                        <thead><tr><th>項目</th><th>単価</th><th>数量</th><th class="year-col"></th><th class="text-end">小計</th><th></th></tr></thead>
+                        <tbody></tbody>
+                      </table>
+                    </div>
+                    <div class="items-foot">
+                      <button type="button" class="btn btn-link-quiet" data-add-row="icerACostItems">＋ 追加</button>
+                      <span class="items-total" data-total-for="icerACostItems"></span>
+                    </div>
+                  </div>
+                  <label for="icerEffectA" class="form-label mt-3">見込まれる効果 <span class="unit-label" data-unit-of="icer"></span></label>
+                  <input type="text" inputmode="decimal" class="form-control form-control-sm" id="icerEffectA" placeholder="例: 32">
                 </div>
-                <div class="col-sm-6">
-                  <div class="option-box option-b">
-                    <div class="option-title">B：今の方法（比較対象）</div>
-                    <input type="text" class="form-control form-control-sm mb-2" id="icerNameB" placeholder="名前（任意）例: 対面指導">
-                    <label for="icerCostB" class="form-label" data-cost-label>費用（円）</label>
-                    <input type="text" inputmode="decimal" class="form-control" id="icerCostB" placeholder="例: 15000">
-                    <div class="parsed" data-parsed-for="icerCostB" data-unit="円"></div>
-                    <label for="icerEffectB" class="form-label mt-2">効果 <span class="unit-label" data-unit-of="icer"></span></label>
-                    <input type="text" inputmode="decimal" class="form-control" id="icerEffectB" placeholder="例: 25">
+
+                <div class="option">
+                  <div class="option-head"><span class="tag tag-b">B</span>
+                    <input type="text" class="form-control form-control-sm" id="icerNameB" placeholder="今のやり方の名前" aria-label="Bの名前">
                   </div>
+                  <span class="form-label d-block">費用</span>
+                  <div class="seg seg-xs mb-2" role="radiogroup" aria-label="Bの費用の入力方法">
+                    <input type="radio" class="btn-check" name="icerBCostMode" id="icerBCostModeTotal" value="total" checked>
+                    <label for="icerBCostModeTotal">総額</label>
+                    <input type="radio" class="btn-check" name="icerBCostMode" id="icerBCostModeItems" value="items">
+                    <label for="icerBCostModeItems">内訳を積み上げる</label>
+                  </div>
+                  <div data-cost-mode="icerB:total">
+                    <div class="input-group input-group-sm">
+                      <input type="text" inputmode="decimal" class="form-control" id="icerBCost" placeholder="例: 156万" aria-label="Bの費用">
+                      <span class="input-group-text">円</span>
+                    </div>
+                    <div class="parsed" data-parsed-for="icerBCost" data-unit="円"></div>
+                  </div>
+                  <div data-cost-mode="icerB:items" hidden>
+                    <div class="table-responsive">
+                      <table class="items items-compact" id="icerBCostItems">
+                        <thead><tr><th>項目</th><th>単価</th><th>数量</th><th class="year-col"></th><th class="text-end">小計</th><th></th></tr></thead>
+                        <tbody></tbody>
+                      </table>
+                    </div>
+                    <div class="items-foot">
+                      <button type="button" class="btn btn-link-quiet" data-add-row="icerBCostItems">＋ 追加</button>
+                      <span class="items-total" data-total-for="icerBCostItems"></span>
+                    </div>
+                  </div>
+                  <label for="icerEffectB" class="form-label mt-3">現状の効果 <span class="unit-label" data-unit-of="icer"></span></label>
+                  <input type="text" inputmode="decimal" class="form-control form-control-sm" id="icerEffectB" placeholder="例: 24">
                 </div>
               </div>
             </div>
 
-            <div class="step">
-              <h3 class="step-title"><span class="step-no">3</span>（任意）いくらまでなら払う価値があるか</h3>
+            <div class="block">
+              <h3 class="block-title"><span class="num">3</span>判断の基準<span class="opt">任意</span></h3>
               <label for="icerWtp" class="form-label"><span data-wtp-label="icer">効果1人分</span>に払ってよい上限額（支払意思額）</label>
-              <input type="text" inputmode="decimal" class="form-control" id="icerWtp" placeholder="例: 50000（空欄でもOK）">
+              <div class="input-group">
+                <input type="text" inputmode="decimal" class="form-control" id="icerWtp" placeholder="例: 30000">
+                <span class="input-group-text">円</span>
+              </div>
               <div class="parsed" data-parsed-for="icerWtp" data-unit="円"></div>
               <div class="wtp-presets" data-wtp-presets="icer" hidden></div>
-              <p class="hint">A の方が効果も費用も大きい場合、この金額と比べないと「A にすべきか」は決まりません。</p>
             </div>
           </div>
 
           <div class="col-lg-6">
-            <div class="result-panel" id="icerResult" aria-live="polite"></div>
+            <div class="result" id="icerResult" aria-live="polite"></div>
           </div>
         </div>
       </div>
     </div>
 
     <!-- 用語 -->
-    <section class="mt-5" aria-labelledby="glossaryTitle">
-      <h2 id="glossaryTitle" class="h5">用語のミニ解説</h2>
-      <div class="accordion" id="glossary">
-        <div class="accordion-item">
-          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#g1">費用便益分析（CBA）と費用対効果分析（CEA）の違い</button></h3>
-          <div id="g1" class="accordion-collapse collapse" data-bs-parent="#glossary"><div class="accordion-body">
-            費用便益分析は、効果を<strong>すべてお金に換算</strong>して費用と比べます。結果が「円」どうしの比較なので、便益が費用を上回るか（純便益 &gt; 0、B/C &gt; 1）で単独でも判断できます。<br>
-            費用対効果分析は、効果を<strong>人数・割合・QALY など、お金以外の単位</strong>のまま扱い、「効果1あたりの費用」を出します。単独では良し悪しが決まらず、他の事業や支払意思額と比べて判断します。
-          </div></div>
-        </div>
-        <div class="accordion-item">
-          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#g2">ICER（増分費用効果比）とは</button></h3>
-          <div id="g2" class="accordion-collapse collapse" data-bs-parent="#glossary"><div class="accordion-body">
-            ICER = （A の費用 − B の費用） ÷ （A の効果 − B の効果）。「B から A に切り替えると、効果を1増やすごとに費用がいくら増えるか」を表します。<br>
-            ICER がマイナスになるときは、「A の方が安くて効果も高い（優位）」場合と「A の方が高くて効果も低い（劣位）」場合の<strong>正反対の2通り</strong>があるため、マイナスの数字そのものは解釈に使いません。このツールでは自動で区別して表示します。
-          </div></div>
-        </div>
-        <div class="accordion-item">
-          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#g3">支払意思額（WTP）とは</button></h3>
-          <div id="g3" class="accordion-collapse collapse" data-bs-parent="#glossary"><div class="accordion-body">
-            効果1単位を得るために社会や組織が払ってよいと考える上限額です。ICER がこれ以下なら「費用対効果が良い」と判断します。<br>
-            日本の医薬品・医療機器の費用対効果評価制度では、1QALY あたり 500万円が基準として使われています（抗がん剤等は 750万円）。人数や割合を効果とする保健事業には公的な基準がないため、過去の事業や予算から自分たちで決めて、その根拠を説明します。
-          </div></div>
-        </div>
-        <div class="accordion-item">
-          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#g4">純金銭便益（NMB）とは</button></h3>
-          <div id="g4" class="accordion-collapse collapse" data-bs-parent="#glossary"><div class="accordion-body">
-            NMB = 支払意思額 × 効果の差 − 費用の差。効果の差を支払意思額でお金に換算し、費用の差を引いたものです。プラスなら A を選ぶ方が良いと判断できます。ICER と違い、どんな場合でも同じ向きで読めるのが利点です。
-          </div></div>
-        </div>
-        <div class="accordion-item">
-          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#g5">割引とは</button></h3>
-          <div id="g5" class="accordion-collapse collapse" data-bs-parent="#glossary"><div class="accordion-body">
-            将来に発生するお金は、今のお金より価値が低いとみなして「現在価値」に直します。現在価値 = 金額 ÷ (1 + 割引率)<sup>年数</sup>。予防事業は費用が今かかり、便益が何年も後に出ることが多いので、複数年にわたる場合は割引を考えます。
-          </div></div>
-        </div>
-      </div>
+    <section class="section glossary" aria-labelledby="glossaryTitle">
+      <h2 id="glossaryTitle" class="section-title">用語</h2>
+      <dl>
+        <dt>費用対効果分析</dt>
+        <dd>効果を人数・割合などのまま扱い、効果1単位あたりの費用を求めます。他の事業や支払意思額と比べて判断します。</dd>
+        <dt>費用便益分析</dt>
+        <dd>効果をすべて金額に換算し、費用と比べます。便益が費用を上回れば（費用便益比が 1 を超えれば）、金銭面で実施する価値があると判断します。</dd>
+        <dt>ICER（増分費用効果比）</dt>
+        <dd>（A の費用 − B の費用）÷（A の効果 − B の効果）。B から A に切り替えたとき、効果1単位を増やすために追加でかかる費用です。</dd>
+        <dt>支払意思額</dt>
+        <dd>効果1単位を得るために払ってよいと考える上限額です。日本の医薬品等の費用対効果評価では 1QALY あたり 500万円が基準です。保健事業には公的な基準がないため、過去の事業の実績や予算をもとに設定し、根拠を説明します。</dd>
+        <dt>純金銭便益（NMB）</dt>
+        <dd>支払意思額 × 効果の差 − 費用の差。プラスなら A を選ぶ方がよいと判断します。</dd>
+        <dt>割引</dt>
+        <dd>将来の金額を現在の価値に直すことです。現在価値 = 金額 ÷ (1 + 割引率)<sup>年数</sup>。</dd>
+      </dl>
     </section>
 
-    <footer class="text-muted small mt-5 mb-3">
-      教育用ツールです。実際の政策判断では、感度分析（数値を変えたときに結論が変わるか）もあわせて確認してください。
+    <footer class="site-footer">
+      試算の前提となる数値には幅があります。数値を変えても結論が変わらないかを確かめてから報告してください。
     </footer>
   </main>
 
